@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand colors */
+  --color-brand: #172554;
+  --color-brand-secondary: #0f9d78;
+  --color-brand-accent: #f5b544;
+
+  /* Backgrounds */
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  /* Text */
+  --color-text-primary: #172033;
+  --color-text-secondary: #64748b;
+
+  /* Borders and states */
+  --color-border: #e2e8f0;
+  --color-success: #15803d;
+  --color-error: #dc2626;
+
+  /* Typography */
+  --font-sans: 'Inter', sans-serif;
+
+  --text-display: 48px;
+  --text-page-title: 32px;
+  --text-section-title: 24px;
+  --text-card-title: 16px;
+  --text-body: 16px;
+  --text-caption: 12px;
+
+  /* Spacing: 1 unit = 4px */
+  --spacing: 4px;
+
+  /* Border radius */
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
