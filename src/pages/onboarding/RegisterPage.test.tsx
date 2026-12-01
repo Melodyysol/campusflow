@@ -1,13 +1,17 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { RegisterPage } from './RegisterPage'
+import { VerifyEmailPage } from './VerifyEmailPage'
 
 function renderRegisterPage() {
   return render(
-    <MemoryRouter>
-      <RegisterPage />
+    <MemoryRouter initialEntries={['/register']}>
+      <Routes>
+        <Route path='/register' element={<RegisterPage />} />
+        <Route path='/verify-email' element={<VerifyEmailPage />} />
+      </Routes>
     </MemoryRouter>
   )
 }
@@ -81,5 +85,26 @@ describe('RegisterPage', () => {
     expect(
       screen.getByRole('link', { name: /sign in|log in/i })
     ).toBeInTheDocument()
+  })
+
+  it('navigates to email verification after valid registration', async () => {
+    const user = userEvent.setup()
+    renderRegisterPage()
+
+    await user.type(screen.getByLabelText(/full name/i), 'Abdulwaris')
+    await user.type(screen.getByLabelText(/email/i), 'student@example.com')
+    await user.type(screen.getByLabelText(/^password/i), 'CampusFlow123')
+
+    await user.click(screen.getByRole('checkbox'))
+
+    await user.click(
+      screen.getByRole('button', { name: /create account|sign up|register/i })
+    )
+
+    expect(
+      await screen.findByRole('heading', { name: /check your email/i })
+    ).toBeInTheDocument()
+
+    expect(screen.getByText('student@example.com')).toBeInTheDocument()
   })
 })

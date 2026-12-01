@@ -71,7 +71,12 @@ export function RegisterPage() {
       return
     }
 
-    setMessage('Registration details look good! Authentication comes next.')
+    // To be connected to Supabase for actual registration. For now, we navigate to the Verify Email page.
+    navigate('/verify-email', {
+      state: {
+        email: form.email,
+      },
+    })
   }
 
   return (
