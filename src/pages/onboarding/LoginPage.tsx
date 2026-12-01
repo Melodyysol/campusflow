@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, GraduationCap, ShieldCheck } from 'lucide-react'
 
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 
 export function LoginPage() {
+  const navigate = useNavigate()
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<{
@@ -52,12 +54,14 @@ export function LoginPage() {
           </span>
         </Link>
 
-        <Link
-          to='/'
-          className='text-sm font-medium text-text-secondary transition-colors hover:text-brand'
+        <div
+          onClick={() =>
+            window.history.length > 0 ? navigate(-1) : navigate('/')
+          }
+          className='text-sm font-medium text-text-secondary transition-colors hover:text-brand cursor-pointer'
         >
           Back home
-        </Link>
+        </div>
       </header>
 
       <section className='mx-auto flex max-w-7xl justify-center px-6 py-10 lg:py-16'>

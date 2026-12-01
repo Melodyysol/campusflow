@@ -36,11 +36,7 @@ export function WelcomePage() {
           </span>
 
           <Link to='/login'>
-            <Button
-              variant='outline'
-              size='sm'
-              onClick={() => setMessage('Sign-in page is coming next.')}
-            >
+            <Button variant='outline' size='sm'>
               Sign in
             </Button>
           </Link>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { InputHTMLAttributes } from 'react'
 import { Eye, EyeOff, AlertCircle } from 'lucide-react'
 
@@ -26,7 +26,8 @@ export function Input({
   const isPassword = type === 'password'
   const inputType = isPassword ? (showPassword ? 'text' : 'password') : type
 
-  const inputId = id ?? props.name
+  const generatedId = useId()
+  const inputId = id ?? generatedId
 
   return (
     <div className={`w-full space-y-1.5 ${containerClassName}`}>

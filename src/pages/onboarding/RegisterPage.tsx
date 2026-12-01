@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, GraduationCap, ShieldCheck } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 interface RegisterForm {
   fullName: string
@@ -11,6 +11,8 @@ interface RegisterForm {
 }
 
 export function RegisterPage() {
+  const navigate = useNavigate()
+
   const [form, setForm] = useState<RegisterForm>({
     fullName: '',
     email: '',
@@ -36,7 +38,7 @@ export function RegisterPage() {
   }
 
   function handleGoogleSignUp() {
-    setMessage('Google sign-up will be enabled when we connect Supabase.')
+    setMessage('Google sign-up will be enabled when Supabase is connected.')
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -84,13 +86,15 @@ export function RegisterPage() {
           </span>
         </Link>
 
-        <a
-          href='/'
-          className='flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-brand'
+        <div
+          onClick={() =>
+            window.history.length > 0 ? navigate(-1) : navigate('/')
+          }
+          className='flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-brand cursor-pointer'
         >
           <ArrowLeft size={16} />
           Back home
-        </a>
+        </div>
       </header>
 
       <section className='mx-auto grid max-w-7xl items-center gap-12 px-6 py-10 lg:grid-cols-2 lg:px-12 lg:py-16'>
@@ -246,7 +250,7 @@ export function RegisterPage() {
               Continue with Google
             </Button>
 
-            <div className='flex items-center justify-center gap-2 text-xs text-text-secondary'>
+            <div className='flex items-center justify-center gap-2 text-xs text-text-secondary mt-2'>
               <ShieldCheck size={15} className='text-brand-secondary' />
               Your information is handled with care.
             </div>

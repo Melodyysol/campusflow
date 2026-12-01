@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1796055250781" clover="3.2.0">
+  <project timestamp="1796055250782" name="All files">
+    <metrics statements="4" coveredstatements="4" conditionals="9" coveredconditionals="9" methods="1" coveredmethods="1" elements="14" coveredelements="14" complexity="0" loc="4" ncloc="4" packages="1" files="1" classes="1"/>
+    <file name="Button.tsx" path="/Users/issaabdulwarisatere/Desktop/campusflow/src/components/ui/Button.tsx">
+      <metrics statements="4" coveredstatements="4" conditionals="9" coveredconditionals="9" methods="1" coveredmethods="1"/>
+      <line num="13" count="1" type="stmt"/>
+      <line num="20" count="1" type="stmt"/>
+      <line num="36" count="5" type="cond" truecount="2" falsecount="0"/>
+      <line num="38" count="5" type="stmt"/>
+    </file>
+  </project>
+</coverage>
