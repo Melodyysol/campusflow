@@ -91,15 +91,13 @@ export function RegisterPage() {
           </span>
         </Link>
 
-        <div
-          onClick={() =>
-            window.history.length > 0 ? navigate(-1) : navigate('/')
-          }
+        <Link
+          to='/'
           className='flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-brand cursor-pointer'
         >
           <ArrowLeft size={16} />
           Back home
-        </div>
+        </Link>
       </header>
 
       <section className='mx-auto grid max-w-7xl items-center gap-12 px-6 py-10 lg:grid-cols-2 lg:px-12 lg:py-16'>

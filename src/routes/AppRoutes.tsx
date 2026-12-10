@@ -4,6 +4,10 @@ import { WelcomePage } from '../pages/onboarding/WelcomePage'
 import { RegisterPage } from '../pages/onboarding/RegisterPage'
 import { LoginPage } from '../pages/onboarding/LoginPage'
 import { VerifyEmailPage } from '../pages/onboarding/VerifyEmailPage'
+import { UniversityPage } from '../pages/onboarding/UniversityPage'
+import { AcademicDetailsPage } from '../pages/onboarding/AcademicDetailsPage'
+import { InterestsPage } from '../pages/onboarding/InterestsPage'
+import { OnboardingCompletePage } from '../pages/onboarding/OnboardingCompletePage'
 
 export function AppRoutes() {
   return (
@@ -13,6 +17,16 @@ export function AppRoutes() {
         <Route path='/register' element={<RegisterPage />} />
         <Route path='/login' element={<LoginPage />} />
         <Route path='/verify-email' element={<VerifyEmailPage />} />
+        <Route path='/onboarding/university' element={<UniversityPage />} />
+        <Route
+          path='/onboarding/academic-details'
+          element={<AcademicDetailsPage />}
+        />
+        <Route path='/onboarding/interests' element={<InterestsPage />} />
+        <Route
+          path='/onboarding/complete'
+          element={<OnboardingCompletePage />}
+        />
       </Routes>
     </BrowserRouter>
   )
