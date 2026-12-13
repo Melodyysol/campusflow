@@ -1,7 +1,14 @@
-import { useLocation } from 'react-router-dom'
-import { CheckCircle2, GraduationCap, Sparkles } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  GraduationCap,
+  Sparkles,
+} from 'lucide-react'
 import { academicData } from '../../data/academicData'
 import { interests as availableInterests } from '../../data/interests'
+import { Button } from '../../components/ui/Button'
 
 interface OnboardingCompleteState {
   universityId?: string
@@ -14,6 +21,8 @@ interface OnboardingCompleteState {
 
 export function OnboardingCompletePage() {
   const location = useLocation()
+  const navigate = useNavigate()
+
   const state = (location.state ?? {}) as OnboardingCompleteState
 
   const facultyName =
@@ -26,6 +35,32 @@ export function OnboardingCompletePage() {
   const selectedInterests = availableInterests.filter(item =>
     state.interests?.includes(item.id)
   )
+
+  const handleContinue = () => {
+    navigate('/dashboard', {
+      state: {
+        universityId: state.universityId,
+        universityName: state.universityName,
+        faculty: state.faculty,
+        department: state.department,
+        level: state.level,
+        interests: state.interests ?? [],
+      },
+    })
+  }
+
+  const handleReview = () => {
+    navigate('/onboarding/interests', {
+      state: {
+        universityId: state.universityId,
+        universityName: state.universityName,
+        faculty: state.faculty,
+        department: state.department,
+        level: state.level,
+        interests: state.interests ?? [],
+      },
+    })
+  }
 
   return (
     <main className='flex min-h-screen items-center justify-center bg-background px-4 py-10 sm:px-6'>
@@ -116,9 +151,25 @@ export function OnboardingCompletePage() {
               Welcome to CampusFlow!
             </p>
             <p className='mt-1 text-xs leading-5 text-text-secondary'>
-              Your academic space is taking shape. The next step is connecting
-              this onboarding flow to your account and dashboard.
+              Your academic space is taking shape. Let's make it yours.
             </p>
+          </div>
+
+          <div className='mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between'>
+            <Button
+              type='button'
+              variant='ghost'
+              onClick={handleReview}
+              className='border border-border'
+            >
+              <ArrowLeft size={17} />
+              Review details
+            </Button>
+
+            <Button type='button' onClick={handleContinue}>
+              Continue to CampusFlow
+              <ArrowRight size={17} />
+            </Button>
           </div>
         </div>
       </div>

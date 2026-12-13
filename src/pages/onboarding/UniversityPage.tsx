@@ -41,7 +41,7 @@ export function UniversityPage() {
     <main className='min-h-screen bg-background px-4 py-10 sm:px-6'>
       <div className='mx-auto max-w-2xl'>
         <Link
-          to='/onboarding/university'
+          to='/'
           state={{
             universityId: location.state?.universityId,
             universityName: location.state?.universityName,
